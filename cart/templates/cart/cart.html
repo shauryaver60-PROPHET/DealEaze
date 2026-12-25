@@ -1,0 +1,293 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Cart - DealEaze</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f4f6;
+        }
+
+        header {
+            background: #131921;
+            color: white;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: #ff9900;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        h1 {
+            margin-bottom: 25px;
+        }
+
+        .cart-item {
+            background: white;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+
+        .cart-item img {
+            width: 130px;
+            height: 120px;
+            object-fit: contain;
+        }
+
+        .item-details {
+            flex: 1;
+        }
+
+        .item-details h3 {
+            margin-bottom: 12px;
+        }
+
+        .item-details p {
+            margin-bottom: 8px;
+            color: #555;
+        }
+
+        .price {
+            color: #2874f0 !important;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        /* Quantity buttons */
+        .quantity-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 12px 0;
+        }
+
+        .quantity-section form {
+            display: inline;
+        }
+
+        .quantity-btn {
+            background: #ff9900;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 5px;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .quantity-btn:hover {
+            background: #f3a847;
+        }
+
+        .quantity-number {
+            font-weight: bold;
+            font-size: 17px;
+        }
+
+        /* Remove button */
+        .remove-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 9px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        .remove-btn:hover {
+            background: #b02a37;
+        }
+
+        .total {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: right;
+            margin-top: 25px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+
+        .total h2 {
+            margin-bottom: 20px;
+        }
+
+        .checkout-btn {
+            display: inline-block;
+            background: #ff9900;
+            color: black;
+            text-decoration: none;
+            padding: 12px 35px;
+            border-radius: 25px;
+            font-weight: bold;
+        }
+
+        .checkout-btn:hover {
+            background: #f3a847;
+        }
+
+        .empty-cart {
+            background: white;
+            padding: 50px;
+            text-align: center;
+            border-radius: 10px;
+        }
+
+        .empty-cart a {
+            display: inline-block;
+            margin-top: 20px;
+            color: #2874f0;
+        }
+
+        footer {
+            background: #131921;
+            color: white;
+            text-align: center;
+            padding: 22px;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">DealEaze</div>
+        <a href="/">Continue Shopping</a>
+    </header>
+
+    <div class="container">
+
+        <h1>🛒 My Shopping Cart</h1>
+
+        {% if cart_items %}
+
+            {% for item in cart_items %}
+
+                <div class="cart-item">
+
+                    {% if item.product.image %}
+                        <img src="{{ item.product.image }}"
+                             alt="{{ item.product.name }}">
+                    {% endif %}
+
+                    <div class="item-details">
+
+                        <h3>{{ item.product.name }}</h3>
+
+                        <p>Price: ₹{{ item.product.price }}</p>
+
+                        <div class="quantity-section">
+
+                            <span>Quantity:</span>
+
+                            <form action="{% url 'update_cart' item.product.id %}"
+                                  method="POST">
+                                {% csrf_token %}
+                                <input type="hidden" name="quantity"
+                                       value="{{ item.quantity|add:'-1' }}">
+                                <button type="submit" class="quantity-btn">
+                                    −
+                                </button>
+                            </form>
+
+                            <span class="quantity-number">
+                                {{ item.quantity }}
+                            </span>
+
+                            <form action="{% url 'update_cart' item.product.id %}"
+                                  method="POST">
+                                {% csrf_token %}
+                                <input type="hidden" name="quantity"
+                                       value="{{ item.quantity|add:'1' }}">
+                                <button type="submit" class="quantity-btn">
+                                    +
+                                </button>
+                            </form>
+
+                        </div>
+
+                        <p class="price">
+                            Subtotal: ₹{{ item.item_total }}
+                        </p>
+
+                        <form action="{% url 'remove_from_cart' item.product.id %}"
+                              method="POST">
+                            {% csrf_token %}
+                            <button type="submit" class="remove-btn">
+                                Remove
+                            </button>
+                        </form>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+            <div class="total">
+
+                <h2>Total Amount: ₹{{ total_price }}</h2>
+
+                <a href="{% url 'checkout' %}" class="checkout-btn">
+                    Proceed to Checkout
+                </a>
+
+            </div>
+
+        {% else %}
+
+            <div class="empty-cart">
+
+                <h2>Your cart is empty!</h2>
+
+                <p>Looks like you haven't added anything yet.</p>
+
+                <a href="/">Continue Shopping</a>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+    <footer>
+        <p>© 2026 DealEaze. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>

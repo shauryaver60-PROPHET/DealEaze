@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders - DealEaze</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f3f3;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #131921;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+        }
+
+        .order-card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        .order-card p {
+            margin: 10px 0;
+        }
+
+        .status {
+            font-weight: bold;
+        }
+
+        .placed {
+            color: green;
+        }
+
+        .cancelled {
+            color: red;
+        }
+
+        a, button {
+            display: inline-block;
+            padding: 10px 15px;
+            margin: 8px 5px 0 0;
+            text-decoration: none;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .details {
+            background: #131921;
+            color: white;
+        }
+
+        .cancel {
+            background: #d9534f;
+            color: white;
+        }
+
+        .home {
+            background: #ff9900;
+            color: black;
+        }
+
+        .empty {
+            text-align: center;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>My Orders 📦</h1>
+
+    <div class="container">
+
+        {% if orders %}
+
+            {% for order in orders %}
+
+                <div class="order-card">
+
+                    <p><strong>Order ID:</strong> {{ order.id }}</p>
+
+                    <p>
+                        <strong>Customer:</strong>
+                        {{ order.customer.full_name }}
+                    </p>
+
+                    <p>
+                        <strong>Total Amount:</strong>
+                        ₹{{ order.total_price }}
+                    </p>
+
+                    <p>
+                        <strong>Status:</strong>
+
+                        {% if order.status == "Placed" %}
+                            <span class="status placed">Placed</span>
+                        {% else %}
+                            <span class="status cancelled">{{ order.status }}</span>
+                        {% endif %}
+                    </p>
+
+                    <a href="{% url 'order_detail' order.id %}" class="details">
+                        View Details
+                    </a>
+
+                    {% if order.status == "Placed" %}
+                        <form method="POST"
+                              action="{% url 'cancel_order' order.id %}"
+                              style="display:inline;">
+                            {% csrf_token %}
+                            <button type="submit" class="cancel">
+                                Cancel Order
+                            </button>
+                        </form>
+                    {% endif %}
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="empty">
+                <h2>No Orders Yet!</h2>
+                <p>You haven't placed any orders with this account.</p>
+            </div>
+
+        {% endif %}
+
+        <div style="text-align:center; margin-top:25px;">
+            <a href="{% url 'home' %}" class="home">
+                Continue Shopping
+            </a>
+        </div>
+
+    </div>
+
+</body>
+</html>

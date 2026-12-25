@@ -1,0 +1,567 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ product.name }} - DealEaze</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f4f6;
+        }
+
+        header {
+            background: #131921;
+            color: white;
+            padding: 20px 40px;
+        }
+
+        .logo {
+            color: #ff9900;
+            font-size: 28px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 10px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+
+        .image-section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .image-section img {
+            width: 100%;
+            max-height: 400px;
+            object-fit: contain;
+        }
+
+        .details h1 {
+            font-size: 30px;
+            margin-bottom: 20px;
+        }
+
+        .price {
+            color: #b12704;
+            font-size: 28px;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        .description {
+            color: #555;
+            line-height: 1.7;
+            margin: 20px 0;
+        }
+
+        .info {
+            margin: 12px 0;
+            font-size: 16px;
+        }
+
+        .available {
+            color: green;
+            font-weight: bold;
+        }
+
+        .cart-btn,
+        .wishlist-btn {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 25px;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .cart-btn {
+            background: #ff9900;
+            color: black;
+        }
+
+        .cart-btn:hover {
+            background: #f3a847;
+        }
+
+        .wishlist-btn {
+            background: #ffe4e6;
+            color: #cc0033;
+        }
+
+        .wishlist-btn:hover {
+            background: #ffc2cc;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 25px;
+            color: #2874f0;
+            text-decoration: none;
+        }
+
+        /* Rating section */
+
+        .rating-summary {
+            margin: 20px 0;
+            padding: 15px;
+            background: #fff8e7;
+            border-radius: 8px;
+        }
+
+        .stars {
+            color: #f5a623;
+            font-size: 22px;
+            letter-spacing: 2px;
+        }
+
+        .rating-summary p {
+            margin-top: 8px;
+            color: #555;
+        }
+
+        /* Reviews section */
+
+        .reviews-section {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+
+        .reviews-section h2 {
+            margin-bottom: 20px;
+            color: #131921;
+        }
+
+        .review-form {
+            background: #f9fafb;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        .review-form label {
+            display: block;
+            margin: 12px 0 7px;
+            font-weight: bold;
+        }
+
+        .review-form select,
+        .review-form textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        .review-form textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            margin-top: 15px;
+            padding: 12px 25px;
+            background: #ff9900;
+            color: black;
+            border: none;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background: #f3a847;
+        }
+
+        .review-card {
+            padding: 18px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .review-card h3 {
+            margin-bottom: 8px;
+            color: #222;
+        }
+
+        .review-card p {
+            margin-top: 8px;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .message {
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            background: #e8f5e9;
+            color: #1b5e20;
+        }
+
+        .error-message {
+            background: #ffebee;
+            color: #b71c1c;
+        }
+
+        .login-link {
+            color: #2874f0;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* RELATED PRODUCTS */
+
+        .related-section {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+
+        .related-section h2 {
+            margin-bottom: 25px;
+            color: #131921;
+        }
+
+        .related-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .related-card {
+            padding: 15px;
+            border: 1px solid #eee;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .related-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.12);
+        }
+
+        .related-card img {
+            width: 100%;
+            height: 160px;
+            object-fit: contain;
+            margin-bottom: 12px;
+        }
+
+        .related-card h3 {
+            margin-bottom: 10px;
+            font-size: 17px;
+        }
+
+        .related-card h3 a {
+            color: #131921;
+            text-decoration: none;
+        }
+
+        .related-card h3 a:hover {
+            color: #2874f0;
+        }
+
+        .related-price {
+            color: #b12704;
+            font-weight: bold;
+            font-size: 19px;
+            margin: 10px 0;
+        }
+
+        .view-product-btn {
+            display: block;
+            padding: 10px;
+            margin-top: 12px;
+            background: #ff9900;
+            color: black;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .view-product-btn:hover {
+            background: #f3a847;
+        }
+
+        @media (max-width: 700px) {
+            .container {
+                grid-template-columns: 1fr;
+                margin: 20px;
+            }
+
+            .reviews-section,
+            .related-section {
+                margin: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a href="{% url 'home' %}" class="logo">DealEaze</a>
+</header>
+
+<!-- PRODUCT DETAILS -->
+
+<div class="container">
+
+    <div class="image-section">
+
+        {% if product.image %}
+            <img src="{{ product.image }}" alt="{{ product.name }}">
+        {% else %}
+            <p>Image not available</p>
+        {% endif %}
+
+    </div>
+
+    <div class="details">
+
+        <h1>{{ product.name }}</h1>
+
+        <p class="price">₹{{ product.price }}</p>
+
+        <p class="description">
+            {{ product.description }}
+        </p>
+
+        <p class="info">
+            <strong>Category:</strong> {{ product.category }}
+        </p>
+
+        <p class="info">
+            <strong>Available Stock:</strong>
+            <span class="available">{{ product.stock }}</span>
+        </p>
+
+        <div class="rating-summary">
+            <strong>Customer Rating</strong>
+
+            <div class="stars">
+                {% if average_rating > 0 %}
+                    ★★★★★
+                {% else %}
+                    No ratings yet
+                {% endif %}
+            </div>
+
+            <p>
+                {{ average_rating }} out of 5
+                ({{ total_reviews }} reviews)
+            </p>
+        </div>
+
+        <a href="{% url 'add_to_cart' product.id %}" class="cart-btn">
+            Add to Cart 🛒
+        </a>
+
+        <a href="{% url 'add_to_wishlist' product.id %}" class="wishlist-btn">
+            ❤️ Add to Wishlist
+        </a>
+
+        <a href="{% url 'home' %}" class="back-btn">
+            ← Back to Shopping
+        </a>
+
+    </div>
+
+</div>
+
+<!-- CUSTOMER REVIEWS -->
+
+<div class="reviews-section">
+
+    <h2>Customer Ratings & Reviews ⭐</h2>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="message {% if message.tags == 'error' %}error-message{% endif %}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="review-form">
+
+        <h3>
+            {% if user_review %}
+                Update Your Review
+            {% else %}
+                Write a Review
+            {% endif %}
+        </h3>
+
+        {% if user.is_authenticated %}
+
+            <form method="POST"
+                  action="{% url 'submit_review' product.id %}">
+
+                {% csrf_token %}
+
+                <label for="rating">Your Rating</label>
+
+                <select name="rating" id="rating" required>
+                    <option value="">Select Rating</option>
+
+                    <option value="5" {% if user_review.rating == 5 %}selected{% endif %}>
+                        5 - Excellent ⭐⭐⭐⭐⭐
+                    </option>
+
+                    <option value="4" {% if user_review.rating == 4 %}selected{% endif %}>
+                        4 - Very Good ⭐⭐⭐⭐
+                    </option>
+
+                    <option value="3" {% if user_review.rating == 3 %}selected{% endif %}>
+                        3 - Good ⭐⭐⭐
+                    </option>
+
+                    <option value="2" {% if user_review.rating == 2 %}selected{% endif %}>
+                        2 - Average ⭐⭐
+                    </option>
+
+                    <option value="1" {% if user_review.rating == 1 %}selected{% endif %}>
+                        1 - Poor ⭐
+                    </option>
+                </select>
+
+                <label for="comment">Your Review</label>
+
+                <textarea
+                    name="comment"
+                    id="comment"
+                    placeholder="Share your experience with this product..."
+                    required>{% if user_review %}{{ user_review.comment }}{% endif %}</textarea>
+
+                <button type="submit" class="submit-btn">
+                    {% if user_review %}
+                        Update Review
+                    {% else %}
+                        Submit Review
+                    {% endif %}
+                </button>
+
+            </form>
+
+        {% else %}
+
+            <p>
+                Please
+                <a href="{% url 'login' %}" class="login-link">login</a>
+                to write a review.
+            </p>
+
+        {% endif %}
+
+    </div>
+
+    <h3>Customer Reviews</h3>
+
+    {% if reviews %}
+
+        {% for review in reviews %}
+
+            <div class="review-card">
+
+                <h3>{{ review.username }}</h3>
+
+                <div class="stars">
+                    {{ review.rating }} / 5 ⭐
+                </div>
+
+                <p>{{ review.comment }}</p>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>No reviews yet. Be the first to review this product!</p>
+
+    {% endif %}
+
+</div>
+
+<!-- YOU MAY ALSO LIKE -->
+
+<div class="related-section">
+
+    <h2>You May Also Like 🛍️</h2>
+
+    {% if related_products %}
+
+        <div class="related-grid">
+
+            {% for related_product in related_products %}
+
+                <div class="related-card">
+
+                    {% if related_product.image %}
+                        <img src="{{ related_product.image }}"
+                             alt="{{ related_product.name }}">
+                    {% else %}
+                        <p>Image not available</p>
+                    {% endif %}
+
+                    <h3>
+                        <a href="{% url 'product_detail' related_product.id %}">
+                            {{ related_product.name }}
+                        </a>
+                    </h3>
+
+                    <p class="related-price">
+                        ₹{{ related_product.price }}
+                    </p>
+
+                    <a href="{% url 'product_detail' related_product.id %}"
+                       class="view-product-btn">
+                        View Product
+                    </a>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <p>No related products available in this category yet.</p>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

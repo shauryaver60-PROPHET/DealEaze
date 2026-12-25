@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Wishlist - DealEaze</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f3f3;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: #131921;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            color: #ff9900;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .product {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        .product img {
+            width: 100%;
+            height: 180px;
+            object-fit: contain;
+        }
+
+        .product h3 {
+            margin: 15px 0 10px;
+        }
+
+        .price {
+            font-size: 20px;
+            font-weight: bold;
+            color: #b12704;
+        }
+
+        .remove-btn {
+            display: inline-block;
+            background: #cc0000;
+            color: white;
+            padding: 10px 16px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+
+        .remove-btn:hover {
+            background: #990000;
+        }
+
+        .empty {
+            background: white;
+            padding: 40px;
+            text-align: center;
+            border-radius: 8px;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 25px;
+            background: #ff9900;
+            color: black;
+            padding: 12px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>❤️ My Wishlist</h1>
+</header>
+
+<div class="container">
+
+    {% if wishlist_products %}
+
+        <div class="products">
+
+            {% for product in wishlist_products %}
+
+                <div class="product">
+
+                    <img src="{{ product.image }}"
+                         alt="{{ product.name }}">
+
+                    <h3>{{ product.name }}</h3>
+
+                    <p class="price">
+                        ₹{{ product.price }}
+                    </p>
+
+                    <a href="{% url 'remove_from_wishlist' product.id %}"
+                       class="remove-btn">
+                        Remove
+                    </a>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="empty">
+            <h2>Your Wishlist is Empty ❤️</h2>
+            <p>Add products you love to see them here.</p>
+        </div>
+
+    {% endif %}
+
+    <a href="{% url 'home' %}" class="back">
+        ← Continue Shopping
+    </a>
+
+</div>
+
+</body>
+</html>

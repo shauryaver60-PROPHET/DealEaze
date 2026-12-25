@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Order Confirmed - DealEaze</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f4f6;
+            min-height: 100vh;
+        }
+
+        header {
+            background: #131921;
+            color: white;
+            padding: 20px 40px;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        header span {
+            color: #ff9900;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 70px auto;
+            background: white;
+            padding: 45px 30px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .success-icon {
+            font-size: 65px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #188038;
+            margin-bottom: 15px;
+        }
+
+        p {
+            color: #555;
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+
+        .order-id {
+            background: #f3f4f6;
+            padding: 15px;
+            border-radius: 7px;
+            margin: 25px 0;
+            overflow-wrap: anywhere;
+        }
+
+        .home-btn {
+            display: inline-block;
+            background: #ff9900;
+            color: black;
+            padding: 13px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        .home-btn:hover {
+            background: #f3a847;
+        }
+
+        footer {
+            background: #131921;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 60px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        Deal<span>Eaze</span>
+    </header>
+
+    <div class="container">
+
+        <div class="success-icon">🎉</div>
+
+        <h1>Order Placed Successfully!</h1>
+
+        <p>
+            Thank you for shopping with DealEaze.
+            Your order has been successfully placed.
+        </p>
+
+        <div class="order-id">
+            <strong>Your Order ID:</strong>
+            <p>{{ order_id }}</p>
+        </div>
+
+        <p>We appreciate your trust in DealEaze!</p>
+
+        <a href="/" class="home-btn">
+            Continue Shopping
+        </a>
+
+    </div>
+
+    <footer>
+        © 2026 DealEaze. All Rights Reserved.
+    </footer>
+
+</body>
+</html>

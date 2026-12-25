@@ -1,0 +1,300 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Order Details - DealEaze</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f4f6;
+            color: #333;
+        }
+
+        header {
+            background: #131921;
+            color: #ff9900;
+            padding: 20px 40px;
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.07);
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: #232f3e;
+        }
+
+        .info p {
+            margin: 12px 0;
+            line-height: 1.5;
+        }
+
+        .product {
+            padding: 15px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .product:last-child {
+            border-bottom: none;
+        }
+
+        .total {
+            font-size: 23px;
+            font-weight: bold;
+            color: #b12704;
+            margin-top: 20px;
+        }
+
+        .status {
+            color: green;
+            font-weight: bold;
+        }
+
+        /* Order Tracking */
+
+        .tracking {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin: 35px 10px;
+            gap: 5px;
+        }
+
+        .tracking::before {
+            content: "";
+            position: absolute;
+            top: 17px;
+            left: 8%;
+            width: 84%;
+            height: 4px;
+            background: #ddd;
+            z-index: 0;
+        }
+
+        .step {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            flex: 1;
+        }
+
+        .circle {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #ddd;
+            color: #555;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px;
+            font-weight: bold;
+        }
+
+        .step.done .circle,
+        .step.current .circle {
+            background: #198754;
+            color: white;
+        }
+
+        .step.current .circle {
+            box-shadow: 0 0 0 5px #d1e7dd;
+        }
+
+        .step p {
+            font-size: 13px;
+            font-weight: bold;
+            color: #777;
+        }
+
+        .step.done p,
+        .step.current p {
+            color: #198754;
+        }
+
+        .cancelled-box {
+            background: #fce8e8;
+            color: #b12704;
+            padding: 18px;
+            border-radius: 6px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .back-btn {
+            display: inline-block;
+            padding: 12px 22px;
+            background: #ff9900;
+            color: black;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .back-btn:hover {
+            background: #f3a847;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 18px;
+            }
+
+            .container {
+                padding: 10px;
+            }
+
+            .card {
+                padding: 18px;
+            }
+
+            .step p {
+                font-size: 10px;
+            }
+
+            .circle {
+                width: 30px;
+                height: 30px;
+                font-size: 12px;
+            }
+
+            .tracking::before {
+                top: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    DealEaze
+</header>
+
+<div class="container">
+
+    <!-- Order Details -->
+
+    <div class="card">
+        <h2>Order Details</h2>
+
+        <div class="info">
+            <p><strong>Order ID:</strong> {{ order.id }}</p>
+
+            <p>
+                <strong>Order Status:</strong>
+                <span class="status">{{ order.status }}</span>
+            </p>
+        </div>
+    </div>
+
+    <!-- Order Tracking -->
+
+    <div class="card">
+
+        <h2>Track Your Order 🚚</h2>
+
+        {% if order.status == "Cancelled" %}
+
+            <div class="cancelled-box">
+                ❌ This order has been cancelled.
+            </div>
+
+        {% else %}
+
+            <div class="tracking">
+
+                <div class="step {% if order.status == 'Placed' %}current{% elif order.status == 'Processing' or order.status == 'Shipped' or order.status == 'Delivered' %}done{% endif %}">
+                    <div class="circle">1</div>
+                    <p>Order Placed</p>
+                </div>
+
+                <div class="step {% if order.status == 'Processing' %}current{% elif order.status == 'Shipped' or order.status == 'Delivered' %}done{% endif %}">
+                    <div class="circle">2</div>
+                    <p>Processing</p>
+                </div>
+
+                <div class="step {% if order.status == 'Shipped' %}current{% elif order.status == 'Delivered' %}done{% endif %}">
+                    <div class="circle">3</div>
+                    <p>Shipped</p>
+                </div>
+
+                <div class="step {% if order.status == 'Delivered' %}done{% endif %}">
+                    <div class="circle">4</div>
+                    <p>Delivered</p>
+                </div>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+    <!-- Customer Information -->
+
+    <div class="card">
+        <h2>Customer Information</h2>
+
+        <div class="info">
+            <p><strong>Name:</strong> {{ order.customer.full_name }}</p>
+            <p><strong>Email:</strong> {{ order.customer.email }}</p>
+            <p><strong>Phone:</strong> {{ order.customer.phone }}</p>
+            <p><strong>Address:</strong> {{ order.customer.address }}</p>
+            <p><strong>City:</strong> {{ order.customer.city }}</p>
+            <p><strong>Pincode:</strong> {{ order.customer.pincode }}</p>
+        </div>
+    </div>
+
+    <!-- Ordered Products -->
+
+    <div class="card">
+        <h2>Ordered Products</h2>
+
+        {% for item in order.items %}
+
+            <div class="product">
+                <h3>{{ item.name }}</h3>
+
+                <p>Price: ₹{{ item.price }}</p>
+                <p>Quantity: {{ item.quantity }}</p>
+                <p>Subtotal: ₹{{ item.item_total }}</p>
+            </div>
+
+        {% endfor %}
+
+        <p class="total">
+            Total Amount: ₹{{ order.total_price }}
+        </p>
+    </div>
+
+    <a href="{% url 'my_orders' %}" class="back-btn">
+        ← Back to My Orders
+    </a>
+
+</div>
+
+</body>
+</html>

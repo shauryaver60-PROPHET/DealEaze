@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Order Management - DealEaze</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f4f6;
+            color: #333;
+        }
+
+        header {
+            background: #131921;
+            color: #ff9900;
+            padding: 22px 35px;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #232f3e;
+            margin-bottom: 25px;
+        }
+
+        .order-card {
+            background: white;
+            padding: 22px;
+            border-radius: 9px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .order-card p {
+            margin: 10px 0;
+            line-height: 1.5;
+        }
+
+        .status {
+            font-weight: bold;
+        }
+
+        .placed { color: #198754; }
+        .processing { color: #0d6efd; }
+        .shipped { color: #7952b3; }
+        .delivered { color: #198754; }
+        .cancelled { color: #dc3545; }
+
+        select {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            margin-right: 8px;
+        }
+
+        button {
+            padding: 10px 16px;
+            background: #ff9900;
+            color: black;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #f3a847;
+        }
+
+        .empty {
+            background: white;
+            padding: 30px;
+            text-align: center;
+            border-radius: 8px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 12px;
+            }
+
+            .order-card {
+                padding: 16px;
+            }
+
+            select {
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    DealEaze | Admin Panel
+</header>
+
+<div class="container">
+
+    <h1>Manage Customer Orders 📦</h1>
+
+    {% if orders %}
+
+        {% for order in orders %}
+
+            <div class="order-card">
+
+                <p>
+                    <strong>Order ID:</strong>
+                    {{ order.id }}
+                </p>
+
+                <p>
+                    <strong>Customer:</strong>
+                    {{ order.customer.full_name }}
+                </p>
+
+                <p>
+                    <strong>Email:</strong>
+                    {{ order.customer.email }}
+                </p>
+
+                <p>
+                    <strong>Total Amount:</strong>
+                    ₹{{ order.total_price }}
+                </p>
+
+                <p>
+                    <strong>Current Status:</strong>
+
+                    <span class="status {{ order.status|lower }}">
+                        {{ order.status }}
+                    </span>
+                </p>
+
+                {% if order.status != "Cancelled" and order.status != "Delivered" %}
+
+                    <form method="POST"
+                          action="{% url 'update_order_status' order.id %}">
+
+                        {% csrf_token %}
+
+                        <select name="status" required>
+                            <option value="">Select New Status</option>
+                            <option value="Processing">Processing</option>
+                            <option value="Shipped">Shipped</option>
+                            <option value="Delivered">Delivered</option>
+                        </select>
+
+                        <button type="submit">
+                            Update Status
+                        </button>
+
+                    </form>
+
+                {% elif order.status == "Delivered" %}
+
+                    <p><strong>Order successfully delivered.</strong></p>
+
+                {% else %}
+
+                    <p><strong>This order was cancelled.</strong></p>
+
+                {% endif %}
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty">
+            <h2>No Orders Found</h2>
+            <p>Customer orders will appear here.</p>
+        </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
