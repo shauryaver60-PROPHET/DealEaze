@@ -1,33 +1,36 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>My Wishlist - DealEaze</title>
 
     <style>
         * {
+            margin: 0;
+            padding: 0;
             box-sizing: border-box;
         }
 
         body {
             font-family: Arial, sans-serif;
-            background: #f3f3f3;
-            margin: 0;
-            padding: 0;
+            background: #F1F5F9;
+            color: #101828;
         }
 
         header {
-            background: #131921;
+            background: #101828;
             color: white;
-            padding: 20px;
+            padding: 22px;
             text-align: center;
         }
 
         header h1 {
-            color: #ff9900;
+            color: #38BDF8;
             margin: 0;
+            font-size: 28px;
         }
 
         .container {
@@ -39,15 +42,22 @@
         .products {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 20px;
+            gap: 22px;
         }
 
         .product {
             background: white;
             padding: 20px;
-            border-radius: 8px;
+            border: 1px solid #E2E8F0;
+            border-radius: 12px;
             text-align: center;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            box-shadow: 0 3px 10px rgba(16, 24, 40, 0.06);
+            transition: 0.3s;
+        }
+
+        .product:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(16, 24, 40, 0.12);
         }
 
         .product img {
@@ -58,44 +68,100 @@
 
         .product h3 {
             margin: 15px 0 10px;
+            color: #101828;
+            font-size: 18px;
         }
 
         .price {
             font-size: 20px;
             font-weight: bold;
-            color: #b12704;
+            color: #2563EB;
+            margin-bottom: 10px;
         }
 
         .remove-btn {
             display: inline-block;
-            background: #cc0000;
+            background: #DC3545;
             color: white;
-            padding: 10px 16px;
+            padding: 10px 20px;
             text-decoration: none;
-            border-radius: 5px;
+            border-radius: 6px;
             margin-top: 10px;
+            font-weight: bold;
+            transition: 0.3s;
         }
 
         .remove-btn:hover {
-            background: #990000;
+            background: #B02A37;
         }
 
         .empty {
             background: white;
-            padding: 40px;
+            padding: 45px 25px;
             text-align: center;
-            border-radius: 8px;
+            border: 1px solid #E2E8F0;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(16, 24, 40, 0.06);
+        }
+
+        .empty h2 {
+            color: #101828;
+            margin-bottom: 12px;
+        }
+
+        .empty p {
+            color: #64748B;
         }
 
         .back {
             display: inline-block;
             margin-top: 25px;
-            background: #ff9900;
-            color: black;
-            padding: 12px 20px;
+            background: #2563EB;
+            color: white;
+            padding: 12px 22px;
             text-decoration: none;
-            border-radius: 5px;
+            border-radius: 7px;
             font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .back:hover {
+            background: #1D4ED8;
+        }
+
+        footer {
+            background: #101828;
+            color: #F8FAFC;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 24px;
+            }
+
+            .container {
+                padding: 12px;
+            }
+
+            .products {
+                grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+                gap: 14px;
+            }
+
+            .product {
+                padding: 14px;
+            }
+
+            .product img {
+                height: 140px;
+            }
+
+            .empty {
+                padding: 35px 18px;
+            }
         }
     </style>
 </head>
@@ -151,5 +217,10 @@
 
 </div>
 
+<footer>
+    <p>© 2026 DealEaze. All Rights Reserved.</p>
+</footer>
+
 </body>
 </html>
+```

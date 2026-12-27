@@ -1,22 +1,31 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>My Orders - DealEaze</title>
 
     <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
         body {
             font-family: Arial, sans-serif;
-            background: #f3f3f3;
-            margin: 0;
+            background: #F1F5F9;
+            color: #101828;
             padding: 20px;
         }
 
         h1 {
             text-align: center;
-            color: #131921;
+            color: #101828;
+            margin: 20px 0 30px;
+            font-size: 30px;
         }
 
         .container {
@@ -26,59 +35,134 @@
 
         .order-card {
             background: white;
-            padding: 20px;
+            padding: 25px;
             margin-bottom: 20px;
-            border-radius: 8px;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            border: 1px solid #E2E8F0;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(16, 24, 40, 0.06);
+            transition: 0.3s;
+        }
+
+        .order-card:hover {
+            box-shadow: 0 7px 18px rgba(16, 24, 40, 0.10);
+            transform: translateY(-2px);
         }
 
         .order-card p {
-            margin: 10px 0;
+            margin: 13px 0;
+            color: #475569;
+            line-height: 1.5;
+        }
+
+        .order-card strong {
+            color: #101828;
         }
 
         .status {
             font-weight: bold;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            display: inline-block;
         }
 
         .placed {
-            color: green;
+            color: #15803D;
+            background: #DCFCE7;
         }
 
         .cancelled {
-            color: red;
+            color: #DC2626;
+            background: #FEE2E2;
         }
 
         a, button {
             display: inline-block;
-            padding: 10px 15px;
+            padding: 11px 18px;
             margin: 8px 5px 0 0;
             text-decoration: none;
             border: none;
-            border-radius: 4px;
+            border-radius: 6px;
             cursor: pointer;
             font-size: 14px;
+            font-weight: bold;
+            transition: 0.3s;
         }
 
         .details {
-            background: #131921;
+            background: #2563EB;
             color: white;
+        }
+
+        .details:hover {
+            background: #1D4ED8;
         }
 
         .cancel {
-            background: #d9534f;
+            background: #DC3545;
             color: white;
         }
 
+        .cancel:hover {
+            background: #B02A37;
+        }
+
         .home {
-            background: #ff9900;
-            color: black;
+            background: #101828;
+            color: white;
+        }
+
+        .home:hover {
+            background: #2563EB;
         }
 
         .empty {
             text-align: center;
             background: white;
-            padding: 30px;
-            border-radius: 8px;
+            padding: 45px 25px;
+            border: 1px solid #E2E8F0;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(16, 24, 40, 0.06);
+        }
+
+        .empty h2 {
+            color: #101828;
+            margin-bottom: 12px;
+        }
+
+        .empty p {
+            color: #64748B;
+        }
+
+        footer {
+            background: #101828;
+            color: #F8FAFC;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 12px;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+
+            .order-card {
+                padding: 18px;
+            }
+
+            .order-card a,
+            .order-card button {
+                margin: 8px 4px 0 0;
+            }
+
+            .empty {
+                padding: 35px 18px;
+            }
         }
     </style>
 </head>
@@ -95,7 +179,9 @@
 
                 <div class="order-card">
 
-                    <p><strong>Order ID:</strong> {{ order.id }}</p>
+                    <p>
+                        <strong>Order ID:</strong> {{ order.id }}
+                    </p>
 
                     <p>
                         <strong>Customer:</strong>
@@ -153,5 +239,10 @@
 
     </div>
 
+    <footer>
+        <p>© 2026 DealEaze. All Rights Reserved.</p>
+    </footer>
+
 </body>
 </html>
+```

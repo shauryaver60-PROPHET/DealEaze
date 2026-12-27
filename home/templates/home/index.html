@@ -16,11 +16,12 @@
 
         body {
             font-family: Arial, sans-serif;
-            background-color: #f3f4f6;
+            background-color: #F8FAFC;
+            color: #101828;
         }
 
         header {
-            background-color: #131921;
+            background-color: #101828;
             color: white;
             padding: 18px 40px;
             display: flex;
@@ -33,7 +34,7 @@
         .logo {
             font-size: 28px;
             font-weight: bold;
-            color: #ff9900;
+            color: #38BDF8;
         }
 
         .search {
@@ -49,15 +50,27 @@
         .search input {
             width: 100%;
             padding: 12px;
-            border: none;
+            border: 2px solid transparent;
+            border-radius: 6px 0 0 6px;
             outline: none;
+        }
+
+        .search input:focus {
+            border-color: #38BDF8;
         }
 
         .search button {
             padding: 12px 20px;
-            background: #febd69;
+            background: #2563EB;
+            color: white;
             border: none;
+            border-radius: 0 6px 6px 0;
             cursor: pointer;
+            font-weight: bold;
+        }
+
+        .search button:hover {
+            background: #1D4ED8;
         }
 
         .account-links {
@@ -65,35 +78,37 @@
             display: flex;
             align-items: center;
             gap: 12px;
+            flex-wrap: wrap;
         }
 
         .account-links a {
             color: white;
             text-decoration: none;
+            transition: color 0.3s;
         }
 
         .account-links a:hover {
-            color: #ff9900;
+            color: #38BDF8;
         }
 
         nav {
-            background: #232f3e;
+            background: #1E293B;
             padding: 14px 40px;
         }
 
         nav a {
-            color: white;
+            color: #E2E8F0;
             text-decoration: none;
             margin-right: 30px;
             transition: color 0.3s;
         }
 
         nav a:hover {
-            color: #ff9900;
+            color: #38BDF8;
         }
 
         .admin-link {
-            color: #ff9900 !important;
+            color: #38BDF8 !important;
             font-weight: bold;
         }
 
@@ -101,9 +116,10 @@
             margin: 25px;
             padding: 65px 30px;
             text-align: center;
-            background: linear-gradient(120deg, #2874f0, #6a11cb);
+            background: linear-gradient(120deg, #101828, #1D4ED8, #2563EB);
             color: white;
-            border-radius: 10px;
+            border-radius: 14px;
+            box-shadow: 0 8px 25px rgba(16, 24, 40, 0.15);
         }
 
         .hero h1 {
@@ -113,14 +129,17 @@
 
         .hero p {
             font-size: 18px;
+            color: #DBEAFE;
         }
 
         .categories {
             padding: 20px 35px;
         }
 
-        .categories h2 {
+        .categories h2,
+        .products h2 {
             margin-bottom: 20px;
+            color: #101828;
         }
 
         .category-list {
@@ -132,19 +151,24 @@
         .category {
             background: white;
             padding: 25px;
+            border: 1px solid #E2E8F0;
             border-radius: 10px;
             text-align: center;
             flex: 1;
             min-width: 130px;
             font-weight: bold;
+            color: #1E40AF;
+            box-shadow: 0 3px 10px rgba(16, 24, 40, 0.05);
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .category:hover {
+            transform: translateY(-5px);
+            border-color: #2563EB;
         }
 
         .products {
             padding: 30px 35px;
-        }
-
-        .products h2 {
-            margin-bottom: 20px;
         }
 
         .product-list {
@@ -156,14 +180,15 @@
         .product-card {
             background: white;
             padding: 20px;
+            border: 1px solid #E2E8F0;
             border-radius: 12px;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+            box-shadow: 0 3px 12px rgba(16, 24, 40, 0.07);
             transition: transform 0.3s, box-shadow 0.3s;
         }
 
         .product-card:hover {
             transform: translateY(-6px);
-            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            box-shadow: 0 8px 22px rgba(37, 99, 235, 0.15);
         }
 
         .product-card img {
@@ -179,21 +204,22 @@
         }
 
         .product-name {
-            color: #131921;
+            color: #101828;
             text-decoration: none;
+            transition: color 0.3s;
         }
 
         .product-name:hover {
-            color: #2874f0;
+            color: #2563EB;
         }
 
         .product-card p {
             margin-bottom: 8px;
-            color: #555;
+            color: #475569;
         }
 
         .price {
-            color: #2874f0 !important;
+            color: #2563EB !important;
             font-size: 22px;
             font-weight: bold;
             margin: 12px 0;
@@ -202,20 +228,20 @@
         /* PRODUCT RATINGS */
 
         .rating {
-            color: #f5a623 !important;
+            color: #F59E0B !important;
             font-size: 17px;
             font-weight: bold;
             margin: 10px 0;
         }
 
         .review-count {
-            color: #666;
+            color: #64748B;
             font-size: 13px;
             font-weight: normal;
         }
 
         .no-rating {
-            color: #777 !important;
+            color: #94A3B8 !important;
             font-size: 13px;
             margin: 10px 0;
         }
@@ -228,32 +254,34 @@
             text-decoration: none;
             padding: 12px;
             margin-top: 12px;
-            border-radius: 20px;
+            border-radius: 8px;
             font-weight: bold;
-            transition: background 0.3s;
+            transition: background 0.3s, transform 0.2s;
         }
 
         .cart-btn {
-            background: #ff9900;
-            color: black;
+            background: #2563EB;
+            color: white;
         }
 
         .cart-btn:hover {
-            background: #f3a847;
+            background: #1D4ED8;
+            transform: translateY(-2px);
         }
 
         .wishlist-btn {
-            background: #ffe4e6;
-            color: #cc0033;
+            background: #EFF6FF;
+            color: #1D4ED8;
+            border: 1px solid #BFDBFE;
         }
 
         .wishlist-btn:hover {
-            background: #ffc2cc;
+            background: #DBEAFE;
         }
 
         footer {
-            background: #131921;
-            color: white;
+            background: #101828;
+            color: #CBD5E1;
             text-align: center;
             padding: 22px;
             margin-top: 40px;
@@ -276,6 +304,20 @@
 
             nav a {
                 margin-right: 15px;
+            }
+
+            .hero {
+                margin: 15px;
+                padding: 45px 20px;
+            }
+
+            .hero h1 {
+                font-size: 29px;
+            }
+
+            .categories,
+            .products {
+                padding: 20px 18px;
             }
         }
     </style>
@@ -371,8 +413,6 @@
                 </h3>
 
                 <p class="price">₹{{ product.price }}</p>
-
-                <!-- PRODUCT RATING -->
 
                 {% if product.review_count > 0 %}
 

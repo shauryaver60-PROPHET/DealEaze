@@ -16,17 +16,17 @@
 
         body {
             font-family: Arial, sans-serif;
-            background: #f3f4f6;
+            background: #F8FAFC;
+            color: #101828;
         }
 
         header {
-            background: #131921;
-            color: white;
+            background: #101828;
             padding: 20px 40px;
         }
 
         .logo {
-            color: #ff9900;
+            color: #38BDF8;
             font-size: 28px;
             font-weight: bold;
             text-decoration: none;
@@ -35,19 +35,23 @@
         .container {
             max-width: 1100px;
             margin: 40px auto;
-            padding: 25px;
+            padding: 30px;
             background: white;
-            border-radius: 10px;
+            border: 1px solid #E2E8F0;
+            border-radius: 14px;
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 40px;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+            box-shadow: 0 4px 18px rgba(16, 24, 40, 0.07);
         }
 
         .image-section {
             display: flex;
             align-items: center;
             justify-content: center;
+            background: #F8FAFC;
+            border-radius: 12px;
+            padding: 20px;
         }
 
         .image-section img {
@@ -59,17 +63,18 @@
         .details h1 {
             font-size: 30px;
             margin-bottom: 20px;
+            color: #101828;
         }
 
         .price {
-            color: #b12704;
+            color: #2563EB;
             font-size: 28px;
             font-weight: bold;
             margin: 20px 0;
         }
 
         .description {
-            color: #555;
+            color: #475569;
             line-height: 1.7;
             margin: 20px 0;
         }
@@ -77,10 +82,11 @@
         .info {
             margin: 12px 0;
             font-size: 16px;
+            color: #334155;
         }
 
         .available {
-            color: green;
+            color: #059669;
             font-weight: bold;
         }
 
@@ -91,54 +97,63 @@
             padding: 14px;
             text-align: center;
             text-decoration: none;
-            border-radius: 25px;
+            border-radius: 8px;
             margin-top: 15px;
             font-weight: bold;
+            transition: 0.3s;
         }
 
         .cart-btn {
-            background: #ff9900;
-            color: black;
+            background: #2563EB;
+            color: white;
         }
 
         .cart-btn:hover {
-            background: #f3a847;
+            background: #1D4ED8;
+            transform: translateY(-2px);
         }
 
         .wishlist-btn {
-            background: #ffe4e6;
-            color: #cc0033;
+            background: #EFF6FF;
+            color: #1D4ED8;
+            border: 1px solid #BFDBFE;
         }
 
         .wishlist-btn:hover {
-            background: #ffc2cc;
+            background: #DBEAFE;
         }
 
         .back-btn {
             display: inline-block;
             margin-top: 25px;
-            color: #2874f0;
+            color: #2563EB;
             text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back-btn:hover {
+            color: #1D4ED8;
         }
 
         /* Rating section */
 
         .rating-summary {
             margin: 20px 0;
-            padding: 15px;
-            background: #fff8e7;
-            border-radius: 8px;
+            padding: 18px;
+            background: #EFF6FF;
+            border: 1px solid #BFDBFE;
+            border-radius: 10px;
         }
 
         .stars {
-            color: #f5a623;
+            color: #F59E0B;
             font-size: 22px;
             letter-spacing: 2px;
         }
 
         .rating-summary p {
             margin-top: 8px;
-            color: #555;
+            color: #475569;
         }
 
         /* Reviews section */
@@ -148,19 +163,21 @@
             margin: 30px auto;
             padding: 30px;
             background: white;
-            border-radius: 10px;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+            border: 1px solid #E2E8F0;
+            border-radius: 14px;
+            box-shadow: 0 4px 18px rgba(16, 24, 40, 0.06);
         }
 
         .reviews-section h2 {
             margin-bottom: 20px;
-            color: #131921;
+            color: #101828;
         }
 
         .review-form {
-            background: #f9fafb;
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
             padding: 20px;
-            border-radius: 8px;
+            border-radius: 10px;
             margin-bottom: 30px;
         }
 
@@ -168,15 +185,22 @@
             display: block;
             margin: 12px 0 7px;
             font-weight: bold;
+            color: #1E293B;
         }
 
         .review-form select,
         .review-form textarea {
             width: 100%;
             padding: 12px;
-            border: 1px solid #ccc;
+            border: 1px solid #CBD5E1;
             border-radius: 6px;
             font-size: 15px;
+            outline: none;
+        }
+
+        .review-form select:focus,
+        .review-form textarea:focus {
+            border-color: #2563EB;
         }
 
         .review-form textarea {
@@ -187,31 +211,32 @@
         .submit-btn {
             margin-top: 15px;
             padding: 12px 25px;
-            background: #ff9900;
-            color: black;
+            background: #2563EB;
+            color: white;
             border: none;
-            border-radius: 20px;
+            border-radius: 7px;
             font-weight: bold;
             cursor: pointer;
+            transition: background 0.3s;
         }
 
         .submit-btn:hover {
-            background: #f3a847;
+            background: #1D4ED8;
         }
 
         .review-card {
             padding: 18px 0;
-            border-bottom: 1px solid #ddd;
+            border-bottom: 1px solid #E2E8F0;
         }
 
         .review-card h3 {
             margin-bottom: 8px;
-            color: #222;
+            color: #101828;
         }
 
         .review-card p {
             margin-top: 8px;
-            color: #555;
+            color: #475569;
             line-height: 1.6;
         }
 
@@ -219,17 +244,17 @@
             padding: 12px;
             margin-bottom: 15px;
             border-radius: 6px;
-            background: #e8f5e9;
-            color: #1b5e20;
+            background: #DCFCE7;
+            color: #166534;
         }
 
         .error-message {
-            background: #ffebee;
-            color: #b71c1c;
+            background: #FEE2E2;
+            color: #B91C1C;
         }
 
         .login-link {
-            color: #2874f0;
+            color: #2563EB;
             text-decoration: none;
             font-weight: bold;
         }
@@ -241,13 +266,14 @@
             margin: 30px auto;
             padding: 30px;
             background: white;
-            border-radius: 10px;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+            border: 1px solid #E2E8F0;
+            border-radius: 14px;
+            box-shadow: 0 4px 18px rgba(16, 24, 40, 0.06);
         }
 
         .related-section h2 {
             margin-bottom: 25px;
-            color: #131921;
+            color: #101828;
         }
 
         .related-grid {
@@ -258,7 +284,7 @@
 
         .related-card {
             padding: 15px;
-            border: 1px solid #eee;
+            border: 1px solid #E2E8F0;
             border-radius: 10px;
             text-align: center;
             transition: transform 0.3s, box-shadow 0.3s;
@@ -266,7 +292,7 @@
 
         .related-card:hover {
             transform: translateY(-5px);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.12);
+            box-shadow: 0 5px 15px rgba(37, 99, 235, 0.12);
         }
 
         .related-card img {
@@ -282,16 +308,16 @@
         }
 
         .related-card h3 a {
-            color: #131921;
+            color: #101828;
             text-decoration: none;
         }
 
         .related-card h3 a:hover {
-            color: #2874f0;
+            color: #2563EB;
         }
 
         .related-price {
-            color: #b12704;
+            color: #2563EB;
             font-weight: bold;
             font-size: 19px;
             margin: 10px 0;
@@ -301,26 +327,37 @@
             display: block;
             padding: 10px;
             margin-top: 12px;
-            background: #ff9900;
-            color: black;
-            border-radius: 20px;
+            background: #2563EB;
+            color: white;
+            border-radius: 7px;
             text-decoration: none;
             font-weight: bold;
+            transition: background 0.3s;
         }
 
         .view-product-btn:hover {
-            background: #f3a847;
+            background: #1D4ED8;
         }
 
         @media (max-width: 700px) {
+            header {
+                padding: 18px;
+            }
+
             .container {
                 grid-template-columns: 1fr;
                 margin: 20px;
+                padding: 20px;
             }
 
             .reviews-section,
             .related-section {
                 margin: 20px;
+                padding: 20px;
+            }
+
+            .details h1 {
+                font-size: 25px;
             }
         }
     </style>

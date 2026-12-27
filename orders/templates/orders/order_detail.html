@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -16,16 +16,17 @@
 
         body {
             font-family: Arial, sans-serif;
-            background: #f3f4f6;
-            color: #333;
+            background: #F1F5F9;
+            color: #101828;
         }
 
         header {
-            background: #131921;
-            color: #ff9900;
+            background: #101828;
+            color: #38BDF8;
             padding: 20px 40px;
             font-size: 26px;
             font-weight: bold;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
         }
 
         .container {
@@ -37,40 +38,64 @@
         .card {
             background: white;
             padding: 25px;
-            border-radius: 10px;
+            border: 1px solid #E2E8F0;
+            border-radius: 12px;
             margin-bottom: 25px;
-            box-shadow: 0 3px 10px rgba(0,0,0,0.07);
+            box-shadow: 0 3px 10px rgba(16, 24, 40, 0.06);
         }
 
         h2 {
             margin-bottom: 20px;
-            color: #232f3e;
+            color: #101828;
+            font-size: 22px;
         }
 
         .info p {
-            margin: 12px 0;
-            line-height: 1.5;
+            margin: 13px 0;
+            line-height: 1.6;
+            color: #475569;
+        }
+
+        .info strong {
+            color: #101828;
         }
 
         .product {
-            padding: 15px 0;
-            border-bottom: 1px solid #ddd;
+            padding: 18px 0;
+            border-bottom: 1px solid #E2E8F0;
         }
 
         .product:last-child {
             border-bottom: none;
         }
 
+        .product h3 {
+            color: #101828;
+            margin-bottom: 12px;
+        }
+
+        .product p {
+            margin: 8px 0;
+            color: #64748B;
+        }
+
         .total {
             font-size: 23px;
             font-weight: bold;
-            color: #b12704;
+            color: #2563EB;
             margin-top: 20px;
+            padding-top: 18px;
+            border-top: 2px solid #E2E8F0;
         }
 
         .status {
-            color: green;
+            display: inline-block;
+            background: #DBEAFE;
+            color: #1D4ED8;
+            padding: 6px 14px;
+            border-radius: 20px;
             font-weight: bold;
+            font-size: 14px;
         }
 
         /* Order Tracking */
@@ -79,7 +104,7 @@
             display: flex;
             justify-content: space-between;
             position: relative;
-            margin: 35px 10px;
+            margin: 40px 10px;
             gap: 5px;
         }
 
@@ -90,7 +115,7 @@
             left: 8%;
             width: 84%;
             height: 4px;
-            background: #ddd;
+            background: #CBD5E1;
             z-index: 0;
         }
 
@@ -105,62 +130,74 @@
             width: 36px;
             height: 36px;
             border-radius: 50%;
-            background: #ddd;
-            color: #555;
+            background: #CBD5E1;
+            color: #475569;
             display: flex;
             align-items: center;
             justify-content: center;
             margin: 0 auto 12px;
             font-weight: bold;
+            border: 3px solid white;
         }
 
         .step.done .circle,
         .step.current .circle {
-            background: #198754;
+            background: #2563EB;
             color: white;
         }
 
         .step.current .circle {
-            box-shadow: 0 0 0 5px #d1e7dd;
+            box-shadow: 0 0 0 5px #DBEAFE;
         }
 
         .step p {
             font-size: 13px;
             font-weight: bold;
-            color: #777;
+            color: #94A3B8;
         }
 
         .step.done p,
         .step.current p {
-            color: #198754;
+            color: #2563EB;
         }
 
         .cancelled-box {
-            background: #fce8e8;
-            color: #b12704;
-            padding: 18px;
-            border-radius: 6px;
+            background: #FEE2E2;
+            color: #B91C1C;
+            padding: 20px;
+            border-radius: 8px;
             font-weight: bold;
             text-align: center;
+            border: 1px solid #FECACA;
         }
 
         .back-btn {
             display: inline-block;
-            padding: 12px 22px;
-            background: #ff9900;
-            color: black;
+            padding: 12px 24px;
+            background: #2563EB;
+            color: white;
             text-decoration: none;
-            border-radius: 5px;
+            border-radius: 7px;
             font-weight: bold;
+            transition: 0.3s;
         }
 
         .back-btn:hover {
-            background: #f3a847;
+            background: #1D4ED8;
+        }
+
+        footer {
+            background: #101828;
+            color: #F8FAFC;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
         }
 
         @media (max-width: 600px) {
             header {
                 padding: 18px;
+                font-size: 23px;
             }
 
             .container {
@@ -169,6 +206,14 @@
 
             .card {
                 padding: 18px;
+            }
+
+            h2 {
+                font-size: 20px;
+            }
+
+            .tracking {
+                margin: 30px 0;
             }
 
             .step p {
@@ -183,6 +228,10 @@
 
             .tracking::before {
                 top: 14px;
+            }
+
+            .total {
+                font-size: 20px;
             }
         }
     </style>
@@ -296,5 +345,10 @@
 
 </div>
 
+<footer>
+    <p>© 2026 DealEaze. All Rights Reserved.</p>
+</footer>
+
 </body>
 </html>
+```
