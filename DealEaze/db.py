@@ -3,7 +3,6 @@ import os
 from pathlib import Path
 from urllib.parse import quote_plus
 
-import certifi
 from dotenv import load_dotenv
 from pymongo import MongoClient
 
@@ -25,9 +24,10 @@ MONGO_URI = (
 
 client = MongoClient(
     MONGO_URI,
-    tls=True,
-    tlsCAFile=certifi.where(),
-    serverSelectionTimeoutMS=15000
+    serverSelectionTimeoutMS=10000,
+    connectTimeoutMS=10000,
+    socketTimeoutMS=20000,
+    maxPoolSize=20,
 )
 
 db = client[os.getenv("MONGO_DB_NAME", "dealeaze_db")]
